@@ -4,7 +4,11 @@ import {
   ChevronRight,
   Bone,
   Search,
-  Info
+  Info,
+  MapPin,
+  Activity,
+  Link2,
+  Stethoscope
 } from "lucide-react";
 
 import {
@@ -12,11 +16,15 @@ import {
   skeletalFacts
 } from "../data/skeletonData.js";
 
+import { getBoneDetails } from "../data/boneDetails.js";
+
 export default function SkeletonExplorer() {
   const [expandedRegion, setExpandedRegion] = useState("axial");
   const [expandedGroup, setExpandedGroup] = useState("skull");
   const [search, setSearch] = useState("");
   const [selectedBone, setSelectedBone] = useState("Frontal bone");
+
+  const details = getBoneDetails(selectedBone);
 
   const filteredRegions = useMemo(() => {
     const term = search.toLowerCase().trim();
@@ -49,14 +57,12 @@ export default function SkeletonExplorer() {
         <div>
           <span className="badge">ANATOMY DATABASE</span>
           <h2>Skeletal Explorer</h2>
-          <p>Explore the human skeletal structure.</p>
+          <p>Explore human bones and their anatomical details.</p>
         </div>
-
         <Bone size={30} />
       </div>
 
       <div className="skeleton-statistics">
-
         <div className="skeleton-stat">
           <strong>{skeletalFacts.totalBones}</strong>
           <span>Adult bones</span>
@@ -71,17 +77,15 @@ export default function SkeletonExplorer() {
           <strong>{skeletalFacts.appendicularBones}</strong>
           <span>Appendicular</span>
         </div>
-
       </div>
 
       <div className="skeleton-search">
         <Search size={18} />
-
         <input
           value={search}
           onChange={event => setSearch(event.target.value)}
           placeholder="Search bones or regions..."
-          aria-label="Search skeletal structures"
+          aria-label="Search bones or regions"
         />
       </div>
 
@@ -162,19 +166,57 @@ export default function SkeletonExplorer() {
 
       </div>
 
+      {/* INDIVIDUAL BONE INFORMATION */}
+
       <div className="selected-bone-card">
 
         <div className="selected-bone-title">
           <Info size={19} />
-          <h3>Selected Structure</h3>
+          <h3>Bone Information</h3>
         </div>
 
-        <strong>{selectedBone}</strong>
+        <h3>{selectedBone}</h3>
 
-        <p>
-          This structure belongs to the human skeletal system.
-          Select other structures to explore the anatomy database.
-        </p>
+        <span className="badge">{details.category}</span>
+
+        <div className="bone-detail-section">
+          <h4><MapPin size={15} /> Location</h4>
+          <p>{details.location}</p>
+        </div>
+
+        <div className="bone-detail-section">
+          <h4><Info size={15} /> Description</h4>
+          <p>{details.description}</p>
+        </div>
+
+        <div className="bone-detail-section">
+          <h4><Activity size={15} /> Functions</h4>
+
+          {details.functions.length > 0 ? (
+            details.functions.map(item => (
+              <p key={item}>• {item}</p>
+            ))
+          ) : (
+            <p>Information not yet available.</p>
+          )}
+        </div>
+
+        <div className="bone-detail-section">
+          <h4><Link2 size={15} /> Articulations</h4>
+
+          {details.articulations.length > 0 ? (
+            details.articulations.map(item => (
+              <p key={item}>• {item}</p>
+            ))
+          ) : (
+            <p>Information not yet available.</p>
+          )}
+        </div>
+
+        <div className="bone-detail-section">
+          <h4><Stethoscope size={15} /> Clinical Importance</h4>
+          <p>{details.clinicalImportance}</p>
+        </div>
 
       </div>
 
