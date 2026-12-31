@@ -3,17 +3,16 @@ import {
   Activity,
   Brain,
   Bone,
-  BookOpen,
   ChevronRight,
-  CircleHelp,
   Heart,
   Layers,
   Menu,
   Search,
-  Shield,
   Stethoscope,
   X
 } from "lucide-react";
+
+import AnatomyViewer from "./components/AnatomyViewer.jsx";
 
 const systems = [
   {
@@ -87,7 +86,9 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const current = systems.find(system => system.id === selectedSystem);
+  const current = systems.find(
+    system => system.id === selectedSystem
+  );
 
   const filteredSystems = useMemo(() => {
     return systems.filter(system =>
@@ -97,6 +98,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+
       <header className="topbar">
         <div className="brand">
           <div className="brand-mark">A</div>
@@ -116,19 +118,27 @@ export default function App() {
       </header>
 
       <main className="dashboard">
+
         <section className="page-heading">
-          <span className="badge">ANATOMY LEARNING PLATFORM</span>
+          <span className="badge">
+            ANATOMY LEARNING PLATFORM
+          </span>
+
           <h1>Explore Human Anatomy</h1>
+
           <p>
-            Discover the structures, functions and relationships of the
-            human body through an interactive learning workspace.
+            Discover the structures, functions and relationships
+            of the human body through an interactive learning workspace.
           </p>
         </section>
 
         <div className="workspace">
+
           <aside
             className="panel"
-            style={{ display: sidebarOpen ? "block" : undefined }}
+            style={{
+              display: sidebarOpen ? "block" : undefined
+            }}
           >
             <h2>Anatomical Systems</h2>
 
@@ -140,7 +150,10 @@ export default function App() {
               aria-label="Search anatomical systems"
             />
 
-            <div className="system-list" style={{ marginTop: 15 }}>
+            <div
+              className="system-list"
+              style={{ marginTop: 15 }}
+            >
               {filteredSystems.map(system => {
                 const Icon = system.icon;
 
@@ -171,39 +184,38 @@ export default function App() {
           </aside>
 
           <section className="viewer">
-            <div className="viewer-placeholder">
-              <div className="symbol">🦴</div>
 
-              <span className="badge">3D VIEWER FOUNDATION</span>
-
-              <h2>{current.name}</h2>
-
-              <p>
-                The interactive 3D anatomical model viewer will be
-                integrated here with selectable structures, rotation,
-                zoom and anatomical layers.
-              </p>
-
-              <div className="viewer-controls">
-                <button className="control-button">
-                  <Layers size={16} /> Layers
-                </button>
-
-                <button className="control-button">
-                  <Search size={16} /> Inspect
-                </button>
-
-                <button className="control-button">
-                  <CircleHelp size={16} /> Help
-                </button>
-              </div>
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                minHeight: "450px"
+              }}
+            >
+              <AnatomyViewer />
             </div>
+
+            <div className="viewer-controls">
+              <button className="control-button">
+                <Layers size={16} />
+                Layers
+              </button>
+
+              <button className="control-button">
+                <Search size={16} />
+                Inspect
+              </button>
+            </div>
+
           </section>
 
           <aside className="panel details-panel">
+
             <h2>Structure Information</h2>
 
-            <span className="badge">Selected System</span>
+            <span className="badge">
+              Selected System
+            </span>
 
             <div className="info-card">
               <h3>{current.name}</h3>
@@ -219,12 +231,12 @@ export default function App() {
               <h3>Major Structures</h3>
 
               {current.organs.map(organ => (
-                <p key={organ}>
-                  • {organ}
-                </p>
+                <p key={organ}>• {organ}</p>
               ))}
             </div>
+
           </aside>
+
         </div>
       </main>
     </div>
