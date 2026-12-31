@@ -14,6 +14,8 @@ import {
 
 import AnatomyViewer from "./components/AnatomyViewer.jsx";
 
+import SkeletonExplorer from "./components/SkeletonExplorer.jsx";
+
 const systems = [
   {
     id: "skeletal",
@@ -235,6 +237,7 @@ export default function App() {
               ))}
             </div>
 
+          <SkeletonExplorer />
           </aside>
 
         </div>
