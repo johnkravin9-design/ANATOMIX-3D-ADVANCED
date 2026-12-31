@@ -296,3 +296,204 @@ a {
     grid-column: auto;
   }
 }
+
+/* =================================
+   ANATOMIX SKELETAL EXPLORER
+================================= */
+
+.skeleton-explorer {
+  margin-top: 25px;
+  padding: 16px;
+  background: #0b1320;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--primary);
+}
+
+.skeleton-header h2 {
+  margin: 10px 0 5px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.skeleton-header p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.skeleton-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.skeleton-stat {
+  padding: 11px 5px;
+  text-align: center;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.skeleton-stat strong {
+  display: block;
+  color: var(--primary);
+  font-size: 19px;
+}
+
+.skeleton-stat span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.skeleton-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  color: var(--muted);
+  background: #080d18;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.skeleton-search input {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 12px;
+}
+
+.skeleton-tree {
+  margin-top: 15px;
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #38516b transparent;
+}
+
+.skeleton-region {
+  margin-bottom: 8px;
+}
+
+.skeleton-region-button,
+.skeleton-group-button,
+.skeleton-bone {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  color: var(--text);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.skeleton-region-button {
+  background: var(--surface-light);
+  font-weight: 700;
+}
+
+.skeleton-group-button {
+  padding-left: 20px;
+  color: var(--primary);
+}
+
+.skeleton-bones {
+  padding-left: 13px;
+}
+
+.skeleton-bone {
+  padding: 9px 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.skeleton-region-button:hover,
+.skeleton-group-button:hover,
+.skeleton-bone:hover {
+  background: #172b40;
+  color: var(--primary);
+}
+
+.skeleton-bone.selected {
+  color: var(--primary);
+  background: #173047;
+  border-left: 3px solid var(--primary);
+}
+
+.selected-bone-card {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.selected-bone-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+}
+
+.selected-bone-title h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.selected-bone-card > strong {
+  display: block;
+  margin-top: 13px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.selected-bone-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.skeleton-facts {
+  margin-top: 18px;
+}
+
+.skeleton-facts h3 {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.skeleton-facts p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .skeleton-explorer {
+    padding: 13px;
+  }
+
+  .skeleton-tree {
+    max-height: 350px;
+  }
+}
