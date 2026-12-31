@@ -435,7 +435,7 @@ export function searchBones(query) {
 
   return bones.filter(bone =>
     bone.name.toLowerCase().includes(term) ||
-    bone.group.toLowerCase().includes(term) ||
+    bone.group.toLowerCase() === term ||
     bone.region.toLowerCase().includes(term) ||
     bone.id.toLowerCase().includes(term)
   );
