@@ -1,4 +1,4 @@
-name: ANATOMIX Build Verification
+name: ANATOMIX Build and Test Verification
 
 on:
   push:
@@ -9,8 +9,8 @@ on:
       - main
 
 jobs:
-  build:
-    name: Verify React Application
+  verify:
+    name: Verify ANATOMIX Application
     runs-on: ubuntu-latest
 
     steps:
@@ -24,6 +24,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Run skeletal database tests
+        run: npm test
 
       - name: Build application
         run: npm run build
